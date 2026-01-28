@@ -2,6 +2,8 @@
 
 A multi-user todo application built with Next.js 16, SQLite, and Tailwind CSS v4.
 
+![Screenshot](screenshot/screenshot.png)
+
 ## Features
 
 - User registration and authentication
