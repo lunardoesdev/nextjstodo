@@ -1,6 +1,6 @@
 # Todo App
 
-A multi-user todo application built with Next.js 16, PGLite, and Tailwind CSS v4.
+A multi-user todo application built with Next.js 16, SQLite, and Tailwind CSS v4.
 
 ## Features
 
@@ -13,7 +13,7 @@ A multi-user todo application built with Next.js 16, PGLite, and Tailwind CSS v4
 ## Tech Stack
 
 - **Framework**: Next.js 16 with App Router
-- **Database**: PGLite (embedded Postgres)
+- **Database**: SQLite (better-sqlite3)
 - **Styling**: Tailwind CSS v4
 - **Authentication**: Cookie-based sessions with password hashing
 
@@ -42,7 +42,7 @@ app/
   todos/page.tsx     # Main todo list (protected)
 
 lib/
-  db.ts              # PGLite database connection
+  db.ts              # SQLite database connection
   db-schema.ts       # Database schema initialization
   auth.ts            # Password hashing and session management
   actions/
@@ -58,18 +58,18 @@ components/
 
 ```sql
 CREATE TABLE users (
-  id SERIAL PRIMARY KEY,
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
   email TEXT UNIQUE NOT NULL,
   password_hash TEXT NOT NULL,
-  created_at TIMESTAMP DEFAULT NOW()
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE todos (
-  id SERIAL PRIMARY KEY,
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
   title TEXT NOT NULL,
-  completed BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMP DEFAULT NOW()
+  completed INTEGER DEFAULT 0,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 ```
 
